@@ -1,6 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { createContext, type ReactNode, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { unregisterPush } from "@/lib/push";
 import { COMPLETION_COLUMNS } from "@/lib/rules";
 import { CONFIG_PROBLEM, supabase } from "@/lib/supabase";
 import { logDev } from "@/lib/util";
@@ -122,6 +123,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [loadProfile, userId]);
 
   const signOut = useCallback(async () => {
+    // 6 Dec 2026: first this phone stops getting the member's push notifications.
+    await unregisterPush();
     const { error } = await supabase.auth.signOut();
     if (error) await supabase.auth.signOut({ scope: "local" });
   }, []);

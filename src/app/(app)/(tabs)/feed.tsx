@@ -7,7 +7,7 @@ import { usePostList } from "@/components/posts/usePostList";
 import TopBar from "@/components/TopBar";
 import { Avatar } from "@/components/ui/Avatar";
 import { ProgressBar } from "@/components/ui/Controls";
-import { CircleHelp, Database, ImagePlus, Megaphone, ScrollText, X } from "@/components/ui/icons";
+import { ImagePlus, X } from "@/components/ui/icons";
 import { Screen } from "@/components/ui/Screen";
 import { T } from "@/components/ui/Text";
 import { colors, hitSlop } from "@/constants/theme";
@@ -19,9 +19,10 @@ import { logDev, uniqueChannel } from "@/lib/util";
 import { useSession } from "@/providers/SessionProvider";
 
 /*
- * 6 Dec 2026: the Feed (the website's /feed): the box to write a post with
- * four shortcuts under it, the reminder to complete an unfinished profile,
- * then the newest posts, 50 at a time up to 150, kept fresh with Realtime.
+ * 6 Dec 2026: the Feed (the website's /feed): the reminder to complete an
+ * unfinished profile, the box to write a post (6 Dec 2026: just the box, the
+ * four post-type shortcuts under it were removed), then the newest posts,
+ * 50 at a time up to 150, kept fresh with Realtime.
  */
 
 const PAGE_SIZE = 50;
@@ -29,13 +30,6 @@ const MAX_POSTS = 150;
 
 // The reminder closes until the app is closed (the website: until the tab closes).
 let reminderClosed = false;
-
-const QUICK_TYPES = [
-  { value: "preprint", label: "Paper", icon: ScrollText, color: colors.primary },
-  { value: "dataset", label: "Dataset", icon: Database, color: colors.success },
-  { value: "question", label: "Question", icon: CircleHelp, color: colors.orbit },
-  { value: "opportunity", label: "Opportunity", icon: Megaphone, color: "#be123c" },
-];
 
 export default function FeedScreen() {
   const router = useRouter();
@@ -146,22 +140,6 @@ export default function FeedScreen() {
             <ImagePlus size={24} color={colors.success} />
           </Pressable>
         </View>
-        <View style={styles.quickRow}>
-          {QUICK_TYPES.map(({ value, label, icon: Icon, color }) => (
-            <Pressable
-              key={value}
-              onPress={() => router.push({ pathname: "/compose", params: { type: value } })}
-              accessibilityRole="button"
-              accessibilityLabel={`Share a ${label.toLowerCase()}`}
-              style={({ pressed }) => [styles.quick, pressed && { backgroundColor: colors.fill }]}
-            >
-              <Icon size={18} color={color} />
-              <T weight="medium" size={13.5} color={colors.muted} numberOfLines={1}>
-                {label}
-              </T>
-            </Pressable>
-          ))}
-        </View>
       </View>
     </View>
   );
@@ -196,7 +174,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.line,
   },
-  composerRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 10 },
+  // 6 Dec 2026: same space above and below now that the shortcuts are gone.
+  composerRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
   composerInput: {
     flex: 1,
     height: 42,
@@ -206,10 +185,4 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 16,
   },
-  quickRow: {
-    flexDirection: "row",
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.line,
-  },
-  quick: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 11 },
 });

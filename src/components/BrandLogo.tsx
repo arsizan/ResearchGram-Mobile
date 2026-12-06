@@ -32,12 +32,41 @@ export default function BrandLogo({ size = 32, tone = "ink" }: { size?: number; 
   );
 }
 
-/** "Academic" in ink (or white), "Orbit" in the brand colour. */
-export function BrandName({ size = 22, tone = "ink" }: { size?: number; tone?: "ink" | "white" }) {
+/**
+ * "Academic" in ink (or white), "Orbit" in the brand colour.
+ * 6 Dec 2026: set a little tighter, like the website's tracking-tight, and
+ * (being a logo) it grows only a little with the phone's text size.
+ */
+export function BrandName({
+  size = 22,
+  tone = "ink",
+  numberOfLines,
+}: {
+  size?: number;
+  tone?: "ink" | "white";
+  numberOfLines?: number;
+}) {
+  const tracking = -0.02 * size;
   return (
-    <T weight="semibold" size={size} color={tone === "white" ? colors.white : colors.text} leading={1.15} accessibilityLabel="AcademicOrbit">
+    <T
+      weight="semibold"
+      size={size}
+      color={tone === "white" ? colors.white : colors.text}
+      leading={1.15}
+      tracking={tracking}
+      numberOfLines={numberOfLines}
+      maxFontSizeMultiplier={1.2}
+      accessibilityLabel="AcademicOrbit"
+    >
       Academic
-      <T weight="semibold" size={size} color={tone === "white" ? colors.orbitBright : colors.primary} leading={1.15}>
+      <T
+        weight="semibold"
+        size={size}
+        color={tone === "white" ? colors.orbitBright : colors.primary}
+        leading={1.15}
+        tracking={tracking}
+        maxFontSizeMultiplier={1.2}
+      >
         Orbit
       </T>
     </T>

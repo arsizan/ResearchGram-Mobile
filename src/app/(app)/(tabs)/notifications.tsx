@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
 
@@ -22,6 +22,7 @@ import { colors, hitSlop } from "@/constants/theme";
 import { chooseAction, friendlyError, notify } from "@/lib/feedback";
 import { formatLabel, formatPostTime } from "@/lib/format";
 import { routeForLink } from "@/lib/notifications";
+import { clearAlertPushes } from "@/lib/push";
 import { supabase } from "@/lib/supabase";
 import { logDev, uniqueChannel } from "@/lib/util";
 import { useCounts } from "@/providers/CountsProvider";
@@ -78,6 +79,13 @@ export default function NotificationsScreen() {
   const requestRef = useRef(0);
   const shownRef = useRef(0);
   const actorsRef = useRef<Record<string, Actor>>({});
+
+  // 6 Dec 2026: opening Alerts clears the notification pushes from the phone's tray.
+  useFocusEffect(
+    useCallback(() => {
+      clearAlertPushes();
+    }, []),
+  );
 
   const load = useCallback(async () => {
     if (!userId) return false;

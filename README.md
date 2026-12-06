@@ -62,7 +62,50 @@ for SDK 58 on the phone (from https://expo.dev/go).
 - Discover and the research assistant use the website's `/api/research` and
   `/api/assistant`, signed in with the member's own session.
 - ORCID verification and meeting recording are done on the website.
-- Push notifications need a development build; Expo Go does not deliver them.
+- Push notifications (6 Dec 2026) work only in the installed app (the APK
+  below), not in Expo Go. The app saves the phone's push token with
+  `register_push_token`; the database then sends a push for every new
+  notification and chat message (the website project's
+  `supabase/migrations/20261206000000_push_notifications.sql`).
+
+## Build an APK (6 Dec 2026)
+
+The APK is built on Expo's servers (EAS Build), so Android Studio is not
+needed. Once:
+
+1. An Expo account (https://expo.dev/signup), then:
+
+   ```bash
+   npm install -g eas-cli
+   eas login
+   eas init
+   ```
+
+   `eas init` writes the project's id into `app.json`; commit that change.
+
+2. Firebase (for push notifications): a project at
+   https://console.firebase.google.com with an Android app
+   `com.academicorbit.app`. Put its `google-services.json` in this folder
+   (git ignores it) and send it and `.env.local` to EAS:
+
+   ```bash
+   eas env:set preview --name GOOGLE_SERVICES_JSON --type file --value google-services.json --visibility sensitive
+   eas env:push preview --path .env.local
+   ```
+
+3. Firebase → Project settings → Service accounts → *Generate new private
+   key*. Upload that JSON on expo.dev → the project → Credentials → Android
+   `com.academicorbit.app` → *FCM V1 service account key*. It is a secret:
+   keep it out of this folder and never commit it.
+
+Then, every time:
+
+```bash
+eas build -p android --profile preview
+```
+
+EAS prints a link and a QR code for the APK. The `preview` profile in
+`eas.json` makes an APK and counts the version code up by itself.
 
 ## Checks
 

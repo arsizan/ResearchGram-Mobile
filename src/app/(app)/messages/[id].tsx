@@ -1,6 +1,6 @@
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import * as Clipboard from "expo-clipboard";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, AppState, FlatList, KeyboardAvoidingView, Pressable, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -36,6 +36,7 @@ import {
 } from "@/lib/messages";
 import { chatUploadProblem, IMAGE_TYPES, type PickedFile, storedType } from "@/lib/rules";
 import { supabase } from "@/lib/supabase";
+import { enterConversation, leaveConversation } from "@/lib/push";
 import { logDev, uniqueChannel } from "@/lib/util";
 import { useCounts } from "@/providers/CountsProvider";
 import { useSession } from "@/providers/SessionProvider";
@@ -81,6 +82,16 @@ export default function ChatScreen() {
   const listRef = useRef<FlatList<MessageRow>>(null);
   const reportProblem = useCallback((message: string) => notify(message, "error"), []);
   const voice = useVoiceNote(reportProblem);
+
+  // 6 Dec 2026: while this chat is on the screen its pushes show no banner,
+  // and the ones already in the notification tray are cleared.
+  useFocusEffect(
+    useCallback(() => {
+      if (!conversationId) return undefined;
+      enterConversation(conversationId);
+      return () => leaveConversation(conversationId);
+    }, [conversationId]),
+  );
 
   const loadChat = useCallback(async () => {
     if (!userId || !conversationId) return;
