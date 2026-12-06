@@ -1,26 +1,35 @@
 {
   "expo": {
-    "name": "researchgram-mobile",
-    "slug": "researchgram-mobile",
+    "name": "AcademicOrbit",
+    "slug": "academicorbit",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "researchgrammobile",
-    "userInterfaceStyle": "automatic",
+    "scheme": "academicorbit",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f5f4f0",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.academicorbit.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "AcademicOrbit uses the microphone to record voice messages.",
+        "NSPhotoLibraryUsageDescription": "AcademicOrbit lets you choose photos for your profile, posts and messages."
+      }
     },
     "android": {
+      "package": "com.academicorbit.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0c1530",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -28,11 +37,21 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "android": {
-            "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
-          }
+          "backgroundColor": "#0c1530",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "AcademicOrbit uses the microphone to record voice messages."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "AcademicOrbit lets you choose photos for your profile, posts and messages."
         }
       ]
     ],
